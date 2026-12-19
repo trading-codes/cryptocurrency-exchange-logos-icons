@@ -1,6 +1,6 @@
 # Icons and Logos for popular cryptocurrency exchanges
 
-This repository tries to provide the icons and logos for top crypto exchanges, by placing them on CDN, so developers can use them easily.
+This repository tries to provide the icons and logos for top crypto exchanges, by placing them on CDN, so developers can use them easily. The naming convention of exchanges is based on [CCXT](https://github.com/ccxt/ccxt), so the exchange-ids are same as in CCXT.
 
 # CDN
 Usage (in production): `https://cdn.jsdelivr.net/gh/trading-codes/cryptocurrency-exchange-logos-icons@latest/icons/png/64/binance.png`
