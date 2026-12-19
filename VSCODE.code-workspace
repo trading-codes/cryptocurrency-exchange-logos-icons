@@ -1,0 +1,27 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"search.exclude": {
+			"**/node_modules": true,
+			"**/_cache_": true,
+			"**/.vscode": true,
+			"**/build": true
+		},
+		"files.exclude": {
+			"**/_cache_": true,
+			"**/node_modules/[^c]*": true,
+			"**/node_modules/c[^c]*": true,
+			"**/node_modules/cc[^x]*": true,
+			"**/node_modules/ccx[^t]*": true,
+			"**/build": true
+		},
+		"favorites.resources": [],
+		"window.zoomLevel": -1,
+		"editor.fontSize": 16,
+		"git.ignoreLimitWarning": true
+	}
+}

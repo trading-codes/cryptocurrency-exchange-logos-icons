@@ -1,0 +1,32 @@
+{
+  "icons/png/raw": {
+    "binance.png": "f3b1df6800b2de261ef2f67800ac146b6c8d618c19095bc820eff8aa53708988",
+    "binanceus.png": "0af97d40338fcf847ca88737d1e0e8f569a63c2fb451ccff9adc8184343be03e",
+    "bitget.png": "98ede24331418767b1b471db16c2d22ab52734bd0275526171e83d68c61fc228",
+    "bybit.png": "b3cb1654c1d00335acb7386051915f6a3440f4e45cd706d598b5ae1e65a861fd",
+    "coinbase.png": "290cc5358b55489b00f85ee5d66218370286f43b5d0679e2b7f94835713249bd",
+    "coinbaseinternational.png": "290cc5358b55489b00f85ee5d66218370286f43b5d0679e2b7f94835713249bd",
+    "cryptocom.png": "e4aa781d78d69f7e8f72cccdc53ef50a21bef4f5e1fdce1adcba3de372a1bcec",
+    "gate.png": "e895019a1261751a5beb28a9342d055e7e69f554bd6e5e3d8a19d2bb56678044",
+    "gemini.png": "3485a1082f1e79ec2dd1ae208d67d84155c923262f5452302ec17e566d441c52",
+    "htx.png": "b422a89073fdf5211c9192873c7b176b510d5ffeab4272fda51c200d461b80ed",
+    "kraken.png": "59ed9ee435a86458fe6f35d8fc91cc0d09d08839da30ad98eb9c78ddb4ed9938",
+    "kucoin.png": "506127197df16e1d3a55a427c37b49f1d2ebac2692f692fc227ba07fdca92985",
+    "okx.png": "3b0b038eddfa36a187743ea142d3e9ffb61c1805ba515d237187428cb5a9b216"
+  },
+  "logos/png/raw": {
+    "binance.png": "0dbd0ef33f3d3b0dd3710fc015d8799b3b978762dccc38f3fca1bf2e9e424493",
+    "binanceus.png": "9ca8dd1ed51498f0fb4f4d3703f1f81d86d44f8d4b23c6c8848b9897465e8a03",
+    "bitget.png": "985fd72511cf808c02c16b0cb13f2666ecea4414359d75c3cc53f0835fcecb21",
+    "bybit.png": "7a6c49de047772820c97ff17c38b0e1b601fe5be1c62c15f26c8fa78d292c978",
+    "coinbase.png": "4afc23bf76caf797533f02bbf60e86e5c773d51c153228765f74ccd1c65eae43",
+    "coinbaseinternational.png": "b459c94d1e9f6de1517be9c05993428adf2c2dd51696792be4724b7f638ec0e1",
+    "cryptocom.png": "61ddcc7b1c99a6de7eafd7b9013e64ba4bf6c1be03ab982a0fcdea7ff4c63fb6",
+    "gate.png": "688c611c712a137ea8da5d9b223798492932df07f07d961b5956d564cdf6d615",
+    "gemini.png": "0ca1976e8d030e68b37905a526c097e80f4b120929bc10fc61f27fcc7372cdb8",
+    "htx.png": "a613ca11d14ff1121920dccec8f1f576cd6cd54d51c01454d8f0ef3485057d59",
+    "kraken.png": "dd5f70d10ad77a67bef0cdaf4f4a68588238f44082ca38d338ca5c86d7fd6b8b",
+    "kucoin.png": "452737e5afdea57b52af0e4e0dafc067f707d800c7a2ffe679e929b92ec8d4aa",
+    "okx.png": "ac6b72c8fd74e3089341e13ff8ac9b406421d4ada6291b22f13d9da8542f7c57"
+  }
+}

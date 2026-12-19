@@ -18,5 +18,34 @@ Available Formats:
 Compressed with pngquant
 
 
+# Automation
+Adding or updating files in `icons/png/raw/` or `logos/png/raw/` triggers the GitHub Actions workflow (`.github/workflows/build-assets.yml`), which generates optimized transparent PNGs in `64/` and `256/` and commits them back to `main`.
+
+- **Icons** (`icons/png/raw/` -> `64/`, `256/`): fitted proportionally onto a transparent square `64x64` or `256x256` canvas.
+- **Logos** (`logos/png/raw/` -> `64/`, `256/`): resized by height (`64px` or `256px`), preserving aspect ratio and transparency.
+- **Skip unchanged assets**: The workflow only runs when raw assets or build files change (`paths:` filter), and `scripts/hashes.json` tracks SHA-256 hashes of every raw file so unchanged files are skipped (deleted raw files are pruned automatically).
+
+## Local usage (Docker)
+Local builds run inside Docker (`scripts/Dockerfile`) so your host OS needs no Python packages or `pngquant` installed. GitHub Actions runs `scripts/build.py` directly on native Ubuntu without Docker.
+
+Windows (PowerShell):
+```powershell
+./scripts/build-local.ps1
+```
+
+Linux / macOS / WSL / Git Bash:
+```bash
+./scripts/build-local.sh
+```
+
+Forward any `scripts/build.py` flags directly to the wrapper:
+- `--dry-run`: preview which files would be built or pruned without modifying anything.
+- `--force`: rebuild all assets ignoring `scripts/hashes.json`.
+- `--seed`: populate `scripts/hashes.json` for already-converted assets without overwriting outputs.
+- `--no-pngquant`: fall back to Pillow PNG optimization only.
+
+To run natively without Docker (e.g. in CI): `pip install -r scripts/requirements.txt && python scripts/build.py`.
+
+
 # License
 MIT

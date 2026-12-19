@@ -1,0 +1,68 @@
+name: Build Exchange Icons & Logos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'icons/png/raw/**'
+      - 'logos/png/raw/**'
+      - 'scripts/build.py'
+      - 'scripts/requirements.txt'
+      - '.github/workflows/build-assets.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force rebuild all icons and logos ignoring hash cache'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]') }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements.txt'
+
+      - name: Install pngquant
+        run: sudo apt-get update && sudo apt-get install -y pngquant
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Build optimized PNG assets
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python scripts/build.py --force
+          else
+            python scripts/build.py
+          fi
+
+      - name: Commit and push updated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A icons/png/64 icons/png/256 logos/png/64 logos/png/256 scripts/hashes.json
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(assets): build optimized png icons and logos [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
