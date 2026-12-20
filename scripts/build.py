@@ -4,9 +4,6 @@
 Raw assets may be SVG or raster images (PNG, JPG, WebP, ICO, ...); every one is
 converted to PNGs with the same file name stem.
 
-Icons are also collected from icons/raw/auto/, merged with icons/raw/ as if they
-were one folder. When both contain the same stem, the file in icons/raw/ wins.
-
 Tracks SHA-256 hashes of raw files in scripts/hashes.json so unchanged files
 are skipped on subsequent runs. Uses pngquant for lossy PNG compression when
 available, keeping whichever output (pngquant or Pillow-optimized) is smaller.
@@ -54,14 +51,10 @@ class AssetGroup:
     raw_rel: str
     out_base_rel: str
     mode: Literal["square", "height"]
-    # Subfolders of raw_rel merged into it; files directly in raw_rel win on stem clashes.
-    overlay_dirs: tuple[str, ...] = ()
 
 
 ASSET_GROUPS: tuple[AssetGroup, ...] = (
-    AssetGroup(
-        raw_rel="icons/raw", out_base_rel="icons/png", mode="square", overlay_dirs=("auto",)
-    ),
+    AssetGroup(raw_rel="icons/raw", out_base_rel="icons/png", mode="square"),
     AssetGroup(raw_rel="logos/raw", out_base_rel="logos/png", mode="height"),
 )
 
@@ -260,47 +253,25 @@ def save_optimized_png(
                     pass
 
 
-def scan_dir(directory: Path) -> list[Path]:
-    """Return sorted list of supported non-hidden files directly in directory."""
-    if not directory.is_dir():
+def collect_raw_files(raw_dir: Path) -> list[Path]:
+    """Return sorted list of supported non-hidden files in raw_dir."""
+    if not raw_dir.is_dir():
         return []
     files: list[Path] = []
     seen_stems: dict[str, Path] = {}
-    for entry in sorted(directory.iterdir(), key=lambda p: p.name.lower()):
+    for entry in sorted(raw_dir.iterdir(), key=lambda p: p.name.lower()):
         if not entry.is_file() or entry.name.startswith("."):
             continue
         if entry.suffix.lower() not in SUPPORTED_EXTENSIONS:
             continue
         if entry.stem in seen_stems:
             raise ValueError(
-                f"Duplicate stem {entry.stem!r} in {directory}: "
+                f"Duplicate stem {entry.stem!r} in {raw_dir}: "
                 f"{seen_stems[entry.stem].name} and {entry.name}"
             )
         seen_stems[entry.stem] = entry
         files.append(entry)
     return files
-
-
-def collect_raw_files(
-    raw_dir: Path, overlay_dirs: tuple[str, ...] = ()
-) -> tuple[list[tuple[str, Path]], list[tuple[Path, Path]]]:
-    """Collect raw files from raw_dir merged with its overlay subfolders.
-
-    Returns (files, shadowed). files is a list of (manifest_key, path) pairs,
-    where manifest_key is the path relative to raw_dir in POSIX form. Files
-    directly in raw_dir take precedence over overlay files with the same stem;
-    each skipped overlay file is reported in shadowed as (skipped, winner).
-    """
-    chosen: dict[str, tuple[str, Path]] = {}
-    shadowed: list[tuple[Path, Path]] = []
-    for sub in ("", *overlay_dirs):
-        for path in scan_dir(raw_dir / sub):
-            if path.stem in chosen:
-                shadowed.append((path, chosen[path.stem][1]))
-                continue
-            chosen[path.stem] = (path.relative_to(raw_dir).as_posix(), path)
-    files = sorted(chosen.values(), key=lambda item: item[1].stem.lower())
-    return files, shadowed
 
 
 def print_missing_pngquant_error() -> None:
@@ -344,24 +315,18 @@ def build_assets(
         out_base = repo_root / group.out_base_rel
         manifest_tree = manifest.setdefault(group.raw_rel, {})
 
-        raw_files, shadowed = collect_raw_files(raw_dir, group.overlay_dirs)
-        active_keys = {key for key, _ in raw_files}
-        active_stems = {p.stem for _, p in raw_files}
+        raw_files = collect_raw_files(raw_dir)
+        active_names = {p.name for p in raw_files}
+        active_stems = {p.stem for p in raw_files}
 
-        for skipped_path, winner_path in shadowed:
-            print(
-                f"[SHADOW] {skipped_path.relative_to(repo_root).as_posix()} "
-                f"(using {winner_path.relative_to(repo_root).as_posix()})"
-            )
-
-        for key, raw_path in raw_files:
-            rel_raw = f"{group.raw_rel}/{key}"
+        for raw_path in raw_files:
+            rel_raw = f"{group.raw_rel}/{raw_path.name}"
             current_hash = sha256_file(raw_path)
             out_paths = [out_base / str(size) / f"{raw_path.stem}.png" for size in SIZES]
 
             if seed:
                 if all(p.is_file() for p in out_paths):
-                    manifest_tree[key] = current_hash
+                    manifest_tree[raw_path.name] = current_hash
                     seeded += 1
                     print(f"[SEED]  {rel_raw} ({current_hash[:12]})")
                 else:
@@ -371,7 +336,7 @@ def build_assets(
 
             if (
                 not force
-                and manifest_tree.get(key) == current_hash
+                and manifest_tree.get(raw_path.name) == current_hash
                 and all(p.is_file() for p in out_paths)
             ):
                 skipped += 1
@@ -406,12 +371,12 @@ def build_assets(
                         f"{size}:{resized.width}x{resized.height}={out_bytes}B({tag})"
                     )
 
-            manifest_tree[key] = current_hash
+            manifest_tree[raw_path.name] = current_hash
             converted += 1
             print(f"[BUILD] {rel_raw} -> {', '.join(size_reports)}")
 
         if not seed:
-            stale_names = sorted(name for name in manifest_tree if name not in active_keys)
+            stale_names = sorted(name for name in manifest_tree if name not in active_names)
             for stale_name in stale_names:
                 stale_stem = Path(stale_name).stem
                 rel_stale = f"{group.raw_rel}/{stale_name}"
