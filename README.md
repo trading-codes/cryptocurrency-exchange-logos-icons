@@ -22,6 +22,7 @@ Compressed with pngquant
 Adding or updating files in `icons/raw/` or `logos/raw/` triggers the GitHub Actions workflow (`.github/workflows/build-assets.yml`), which generates optimized transparent PNGs in `64/` and `256/` and commits them back to `main`.
 
 - **Icons** (`icons/raw/` -> `icons/png/64/`, `icons/png/256/`): fitted proportionally onto a transparent square `64x64` or `256x256` canvas.
+- **Auto-collected icons** (`icons/raw/auto/`): treated as if they were in `icons/raw/` itself and written to the same `icons/png/64/` and `icons/png/256/` folders. If an exchange has a file in both places, the one in `icons/raw/` wins and the `auto/` file is skipped (logged as `[SHADOW]`).
 - **Logos** (`logos/raw/` -> `logos/png/64/`, `logos/png/256/`): resized by height (`64px` or `256px`), preserving aspect ratio and transparency.
 - **SVG or PNG sources**: raw files can be `.svg` or `.png`; both are converted to PNGs with the same file name (`icons/raw/binance.svg` -> `icons/png/64/binance.png`). Keep only one raw file per exchange: having both `binance.svg` and `binance.png` fails the build. Convert any SVG text to paths, because fonts may not be available during the build.
 - **Skip unchanged assets**: The workflow only runs when raw assets or build files change (`paths:` filter), and `scripts/hashes.json` tracks SHA-256 hashes of every raw file so unchanged files are skipped (deleted raw files are pruned automatically).

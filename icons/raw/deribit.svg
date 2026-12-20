@@ -1,0 +1,4 @@
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" width="216px" height="216px" class="dark"><style>
+        .dark path{fill: #FFF}
+        .dark .deribit-logo{fill: #0052FF}
+    </style><path d="M36 180H0V144H36V72H0V36H36V0H72V36H108V0H144V36C183.8 36 216 68.2 216 108C216 147.8 183.8 180 144 180V216H108V180H72V216H36V180ZM72 144H144C163.9 144 180 127.9 180 108C180 88.1 163.9 72 144 72H72V144Z" fill="#0052FF" class="deribit-logo"></path></svg>
