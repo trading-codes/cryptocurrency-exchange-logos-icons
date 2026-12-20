@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build optimized 64px and 256px transparent PNG icons and logos from raw assets.
 
+Raw assets may be SVG or raster images (PNG, JPG, WebP, ...); every one is
+converted to PNGs with the same file name stem.
+
 Tracks SHA-256 hashes of raw files in scripts/hashes.json so unchanged files
 are skipped on subsequent runs. Uses pngquant for lossy PNG compression when
 available, keeping whichever output (pngquant or Pillow-optimized) is smaller.
@@ -10,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -20,12 +24,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+import resvg_py
 from PIL import Image, ImageOps
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = Path("scripts/hashes.json")
 SIZES = (64, 256)
+# SVGs are rasterized at this height, then downscaled like any other raw image.
+SVG_RENDER_HEIGHT = 1024
 SUPPORTED_EXTENSIONS = {
+    ".svg",
     ".png",
     ".jpg",
     ".jpeg",
@@ -45,13 +53,19 @@ class AssetGroup:
 
 
 ASSET_GROUPS: tuple[AssetGroup, ...] = (
-    AssetGroup(raw_rel="icons/png/raw", out_base_rel="icons/png", mode="square"),
-    AssetGroup(raw_rel="logos/png/raw", out_base_rel="logos/png", mode="height"),
+    AssetGroup(raw_rel="icons/raw", out_base_rel="icons/png", mode="square"),
+    AssetGroup(raw_rel="logos/raw", out_base_rel="logos/png", mode="height"),
 )
 
 
 def sha256_file(path: Path) -> str:
-    """Return lowercase hex SHA-256 digest of a file."""
+    """Return lowercase hex SHA-256 digest of a file.
+
+    SVG line endings are normalized to LF, so git autocrlf checkouts on Windows
+    produce the same hash as CI.
+    """
+    if path.suffix.lower() == ".svg":
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     digest = hashlib.sha256()
     with path.open("rb") as fh:
         while chunk := fh.read(65536):
@@ -128,6 +142,21 @@ def resolve_pngquant(cli_path: str | None) -> PngquantInfo | None:
         supports_output="--output" in help_text,
         supports_strip="--strip" in help_text,
     )
+
+
+def open_raw_image(path: Path) -> Image.Image:
+    """Open a raw asset as a Pillow image, rasterizing it first if it is an SVG."""
+    if path.suffix.lower() != ".svg":
+        return Image.open(path)
+    try:
+        png = resvg_py.svg_to_bytes(
+            svg_path=str(path),
+            height=SVG_RENDER_HEIGHT,
+            resources_dir=str(path.parent),
+        )
+    except ValueError as exc:
+        raise ValueError(f"Could not render SVG {path}: {exc}") from exc
+    return Image.open(io.BytesIO(png))
 
 
 def resize_image(im: Image.Image, size: int, mode: Literal["square", "height"]) -> Image.Image:
@@ -326,7 +355,7 @@ def build_assets(
                     return 1
 
             size_reports: list[str] = []
-            with Image.open(raw_path) as im:
+            with open_raw_image(raw_path) as im:
                 for size, dst in zip(SIZES, out_paths):
                     resized = resize_image(im, size, group.mode)
                     out_bytes, used_pq = save_optimized_png(
@@ -383,7 +412,7 @@ def build_assets(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Convert raw exchange icons/logos into optimized 64px and 256px PNGs."
+        description="Convert raw exchange icons/logos (SVG or raster) into optimized 64px and 256px PNGs."
     )
     parser.add_argument(
         "--repo-root",

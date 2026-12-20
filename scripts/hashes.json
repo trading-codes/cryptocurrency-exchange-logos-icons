@@ -1,5 +1,5 @@
 {
-  "icons/png/raw": {
+  "icons/raw": {
     "binance.png": "f3b1df6800b2de261ef2f67800ac146b6c8d618c19095bc820eff8aa53708988",
     "binanceus.png": "0af97d40338fcf847ca88737d1e0e8f569a63c2fb451ccff9adc8184343be03e",
     "bitget.png": "98ede24331418767b1b471db16c2d22ab52734bd0275526171e83d68c61fc228",
@@ -15,7 +15,7 @@
     "kucoin.png": "506127197df16e1d3a55a427c37b49f1d2ebac2692f692fc227ba07fdca92985",
     "okx.png": "3b0b038eddfa36a187743ea142d3e9ffb61c1805ba515d237187428cb5a9b216"
   },
-  "logos/png/raw": {
+  "logos/raw": {
     "binance.png": "0dbd0ef33f3d3b0dd3710fc015d8799b3b978762dccc38f3fca1bf2e9e424493",
     "binanceus.png": "9ca8dd1ed51498f0fb4f4d3703f1f81d86d44f8d4b23c6c8848b9897465e8a03",
     "bitget.png": "985fd72511cf808c02c16b0cb13f2666ecea4414359d75c3cc53f0835fcecb21",

@@ -10,7 +10,7 @@ For viewing (only in development) purposes, see: `https://raw.githubusercontent.
 
 # formats
 Available Formats:
-- (PNG) icons: 64x64, 256x256, raw | logos by height size: 64,256, raw
+- (PNG) icons: 64x64, 256x256 | logos by height size: 64, 256
 - (SVG) icons and logos
 
 
@@ -19,10 +19,11 @@ Compressed with pngquant
 
 
 # Automation
-Adding or updating files in `icons/png/raw/` or `logos/png/raw/` triggers the GitHub Actions workflow (`.github/workflows/build-assets.yml`), which generates optimized transparent PNGs in `64/` and `256/` and commits them back to `main`.
+Adding or updating files in `icons/raw/` or `logos/raw/` triggers the GitHub Actions workflow (`.github/workflows/build-assets.yml`), which generates optimized transparent PNGs in `64/` and `256/` and commits them back to `main`.
 
-- **Icons** (`icons/png/raw/` -> `64/`, `256/`): fitted proportionally onto a transparent square `64x64` or `256x256` canvas.
-- **Logos** (`logos/png/raw/` -> `64/`, `256/`): resized by height (`64px` or `256px`), preserving aspect ratio and transparency.
+- **Icons** (`icons/raw/` -> `icons/png/64/`, `icons/png/256/`): fitted proportionally onto a transparent square `64x64` or `256x256` canvas.
+- **Logos** (`logos/raw/` -> `logos/png/64/`, `logos/png/256/`): resized by height (`64px` or `256px`), preserving aspect ratio and transparency.
+- **SVG or PNG sources**: raw files can be `.svg` or `.png`; both are converted to PNGs with the same file name (`icons/raw/binance.svg` -> `icons/png/64/binance.png`). Keep only one raw file per exchange: having both `binance.svg` and `binance.png` fails the build. Convert any SVG text to paths, because fonts may not be available during the build.
 - **Skip unchanged assets**: The workflow only runs when raw assets or build files change (`paths:` filter), and `scripts/hashes.json` tracks SHA-256 hashes of every raw file so unchanged files are skipped (deleted raw files are pruned automatically).
 
 ## Local usage (Docker)

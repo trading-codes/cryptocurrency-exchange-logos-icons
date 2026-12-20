@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'icons/png/raw/**'
-      - 'logos/png/raw/**'
+      - 'icons/raw/**'
+      - 'logos/raw/**'
       - 'scripts/build.py'
       - 'scripts/requirements.txt'
       - '.github/workflows/build-assets.yml'
