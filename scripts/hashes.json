@@ -1,9 +1,9 @@
 {
   "icons/raw": {
-    "alpaca.svg": "3d6140666f038abf383aff5485062082580496d901ac77d5b1f723f417aa6a85",
+    "alpaca.svg": "99f6ffa828c0df9839b641c061225fabeb69cfa09ecfd8aa8901d1ec752f1cf8",
     "apex.svg": "c9bc7ba8d88557ab669213b61faa595890f1b050bf4d5f8a820db0be7864c966",
     "aster.svg": "3b2153792fa6f8b91b0f7ac728a6df32106f6817acb6a73624f8437b74a7f41c",
-    "backpack.svg": "bb9887483298c933ea64b1fae6adb47ffecc4625a9f2c468ad8eb4de3386e955",
+    "backpack.svg": "956a5687d46d561428e0f5386b38068ef27dd1655d3e665c79065308088fbe03",
     "bequant.jpg": "d8f32ae4e2aad24e3ba2e6a10cb6acd224ecd645a8909f61ad159fb5baa40b83",
     "bigone.webp": "c03b49338cfc770d5d8cef3cd056d7c4549ae61b2c0dfaf2a528b46b80162850",
     "binance.png": "f3b1df6800b2de261ef2f67800ac146b6c8d618c19095bc820eff8aa53708988",
@@ -38,7 +38,7 @@
     "coincheck.png": "47bdf7b9d306e1cc104ebee5a7d7ce3e1c89f98e66a95785a70b40ee3a1d01db",
     "coinmate.svg": "9007fc98b56e23d8045a6f53edf6b532ac8df943e3fefe6f6c9bd62072993626",
     "coinone.ico": "fec2dd679f148e95054e18a824834e5043ae12d6ffcfba605a8bfac35c6364aa",
-    "coinsph.svg": "169bbe165bf56d11525a33057f7ce2032ac20fb6d4175d7590ba1ec644fa63a8",
+    "coinsph.svg": "91c75b081f717ef08054122a14844340514eb993509ea0c8984eab16569dba96",
     "coinspot.png": "23890ee808042dd5fdf886ace143c505f0d7a0bbf7314a798de5ac6b54d3bb01",
     "cryptocom.png": "e4aa781d78d69f7e8f72cccdc53ef50a21bef4f5e1fdce1adcba3de372a1bcec",
     "cryptomus.png": "2833871e15c1914af9932d8303d9207a5c3dfa7ca35cc99fe8c50dc53889a3b7",
@@ -95,7 +95,7 @@
     "woofipro.png": "b9ff9d0a2cbdf794ecce4b014a0714b7c40a95b2d559fd6bcd5c535c9b8122d4",
     "xt.webp": "a4a6207d417bc0d1a1972152bef40a24ab8c48b4515a6fd1b1313d7996f740d5",
     "zaif.svg": "760590c3cd88533705c99a5b61d34ebc29e1611bd7c91ac0e623178a953ce8e7",
-    "zebpay.png": "48f1b885ff79872f750efc0bf6e32b673d1f4427b14b58ac1233eb42b2bf9dbd"
+    "zebpay.webp": "255e907982c97f99f474a52db3b109d0eff59bfbd14d1fd0580939c3b94c862c"
   },
   "logos/raw": {
     "apex.svg": "c52f02ded4a8ce628fb08495f143d3fdd54c466a9f98420ba832f17072a45e2d",
